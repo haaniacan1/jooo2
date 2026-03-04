@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore Asian countries and test your knowledge with a fun quiz.">
+    <title>Asia Explorer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <nav class="navbar glass-effect fade-in">
+        <div class="logo">
+            <i class="fa-solid fa-earth-asia"></i> <span>AsiaExplorer</span>
+        </div>
+        <ul class="nav-links">
+            <li><button class="nav-btn active" data-target="home-view">Home</button></li>
+            <li><button class="nav-btn" data-target="directory-view">Directory</button></li>
+            <li><button class="nav-btn" data-target="quiz-view">Quiz</button></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <!-- Home View -->
+        <section id="home-view" class="view active">
+            <div class="hero glass-effect fade-in mt-4">
+                <h1>Discover the Wonders of <span class="highlight">Asia</span></h1>
+                <p>Welcome to AsiaExplorer! Journey through diverse cultures, rich histories, and stunning landscapes. Browse the directory to learn more or test your knowledge with our interactive quiz!</p>
+                <div class="hero-actions">
+                    <button class="btn primary-btn" onclick="document.querySelector('[data-target=\'directory-view\']').click()">Explore Directory <i class="fa-solid fa-arrow-right"></i></button>
+                    <button class="btn secondary-btn" onclick="document.querySelector('[data-target=\'quiz-view\']').click()">Take a Quiz <i class="fa-solid fa-gamepad"></i></button>
+                </div>
+            </div>
+            <div class="hero-stats grid-2 mt-4 glass-effect fade-in delay-1">
+                <div class="stat-box">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <h2 id="total-countries">--</h2>
+                    <p>Asian Countries</p>
+                </div>
+                <div class="stat-box">
+                    <i class="fa-solid fa-users"></i>
+                    <h2 id="total-population">--</h2>
+                    <p>Total Population</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Directory View -->
+        <section id="directory-view" class="view">
+            <div class="directory-header glass-effect fade-in">
+                <h2>Asian Countries Directory</h2>
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="search-input" placeholder="Search by name, capital, or language...">
+                </div>
+            </div>
+            
+            <div class="loading fade-in" id="dir-loading">
+                <div class="spinner"></div>
+                <p>Loading countries...</p>
+            </div>
+            
+            <div id="countries-grid" class="grid fade-in delay-1">
+                <!-- Cards injected via JS -->
+            </div>
+        </section>
+
+        <!-- Quiz View -->
+        <section id="quiz-view" class="view">
+            <div class="quiz-container glass-effect fade-in">
+                <div id="quiz-setup" class="text-center">
+                    <h2>Ready to Test Your Knowledge?</h2>
+                    <p class="mt-2 text-muted">Our quiz will challenge you on capitals, currencies, languages, and flags of Asian countries.</p>
+                    <button class="btn primary-btn btn-lg mt-4" id="start-quiz-btn"><i class="fa-solid fa-play"></i> Start Quiz</button>
+                </div>
+
+                <div id="quiz-active" class="hidden">
+                    <div class="quiz-header">
+                        <span class="score-badge">Score: <span id="quiz-score">0</span></span>
+                        <span class="question-tracker">Question <span id="quiz-current-q">1</span>/10</span>
+                    </div>
+                    
+                    <div class="question-box">
+                        <h3 id="quiz-question">Loading question...</h3>
+                        <div id="quiz-media" class="hidden">
+                            <!-- For flag questions -->
+                            <img id="quiz-flag-img" src="" alt="Country Flag">
+                        </div>
+                    </div>
+
+                    <div class="options-grid" id="quiz-options">
+                        <!-- Options injected via JS -->
+                    </div>
+                </div>
+
+                <div id="quiz-results" class="hidden text-center">
+                    <h2>Quiz Completed!</h2>
+                    <div class="final-score">
+                        <span id="final-score-val">0</span> <span style="font-size: 2rem; color: var(--text-muted)">/ 10</span>
+                    </div>
+                    <p id="quiz-feedback" class="feedback-text mt-2">Great job!</p>
+                    <button class="btn primary-btn mt-4" id="restart-quiz-btn"><i class="fa-solid fa-rotate-right"></i> Play Again</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
